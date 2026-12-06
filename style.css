@@ -1,0 +1,130 @@
+/* ============================================
+   style.css — controls how the website LOOKS
+   (colours, sizes, spacing, fonts)
+   ============================================ */
+
+/* Colours used across the site. Change them here to restyle everything. */
+:root {
+  --background: #1f1f1f;   /* dark charcoal, like your photo backdrop */
+  --card: #2b2b2b;         /* slightly lighter grey for the card */
+  --text: #f2f2f2;         /* main text colour */
+  --muted: #a8a8a8;        /* softer grey text */
+  --accent: #b8662f;       /* warm brown, like your shoes */
+}
+
+/* Remove the browser's default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The whole page */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #3a3a3a, var(--background) 70%);
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* The box holding your photo and info */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 40px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Your picture */
+.photo-frame {
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid var(--accent);
+}
+
+.photo-frame img {
+  width: 100%;
+  display: block;          /* removes a small gap under images */
+}
+
+/* The text side */
+.info {
+  flex: 1;
+}
+
+.hello {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: 32px;
+}
+
+/* The Instagram button */
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 12px 22px;
+  border-radius: 999px;    /* fully rounded "pill" shape */
+  transition: transform 0.2s, background 0.2s;
+}
+
+.instagram:hover {
+  background: #d07a3c;
+  transform: translateY(-2px);   /* lifts slightly when hovered */
+}
+
+.instagram svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+footer {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* On small screens (phones), stack the photo above the text */
+@media (max-width: 700px) {
+  .card {
+    flex-direction: column;
+    text-align: center;
+    gap: 28px;
+    padding: 24px;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+}
